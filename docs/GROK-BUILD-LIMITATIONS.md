@@ -1,7 +1,9 @@
 # Grok Build Limitations & Enhancement Requests
 
-This document records **empirically tested** behavior of Grok Build’s plugin LSP
-integration relevant to **cpp-clangd**. It avoids shipping unverified config keys.
+Grok Build is the **primary host** for cpp-agent-lsp. This document records
+**empirically tested** behavior of Grok’s plugin LSP integration. Other hosts
+should treat this as Grok-specific; portable setup lives in `scripts/` and
+`docs/PORTING.md`. It avoids shipping unverified config keys.
 
 Policy: **test → document → ship only proven fields**.
 
@@ -53,7 +55,7 @@ Update this table when re-probed on new Grok versions.
 - Other editors (e.g. some Neovim/coc.nvim configs) use client-side root markers.  
 - Grok’s published schema **does not list** `rootMarkers`.  
 - `grok plugin validate` focuses on **plugin manifest** validity, not full LSP JSON schema enforcement — a validate PASS with extra keys is **not** proof of runtime support.  
-- Therefore **cpp-clangd does not ship `rootMarkers`**.  
+- Therefore **cpp-agent-lsp does not ship `rootMarkers`**.  
 - Root discovery is handled by **clangd** (`compile_commands.json`, `compile_flags.txt`, `.clangd`) plus our **find-compile-commands** scripts and multi-repo skills.
 
 ---

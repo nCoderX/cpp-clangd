@@ -2,7 +2,7 @@
 
 | Criterion | Evidence | Pass? |
 |-----------|----------|-------|
-| Install from GitHub or local path | `grok plugin install nCoderX/cpp-clangd --trust` | |
+| Install from GitHub or local path | `grok plugin install nCoderX/cpp-agent-lsp --trust` | |
 | `grok plugin validate` clean | CLI output | |
 | Default large profile in `.lsp.json` | File review | |
 | Only documented LSP keys shipped | `.lsp.json` + GROK-BUILD-LIMITATIONS.md | |
@@ -12,7 +12,7 @@
 | Ultra profile available | `config/profiles/ultra.json` + optimize skill | |
 | Portable core documented | PORTING.md + examples | |
 | Privacy: no network in scripts/hooks | smoke-test grep | |
-| GitHub repo public | https://github.com/nCoderX/cpp-clangd | |
+| GitHub repo public | https://github.com/nCoderX/cpp-agent-lsp | |
 | Skills cover setup/generate/diagnose/optimize/multi-repo | `skills/` tree | |
 
 ## Agent success path

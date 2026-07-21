@@ -1,6 +1,6 @@
 # Recommended clangd Flags
 
-This document explains the flags used by **cpp-clangd** profiles. Pair CLI flags
+This document explains the flags used by **cpp-agent-lsp** profiles. Pair CLI flags
 with a project `.clangd` file (`config/.clangd.template`) for best results.
 
 ## Profile summary

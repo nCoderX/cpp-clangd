@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# doctor.sh — one-shot setup + troubleshoot for cpp-clangd.
+# doctor.sh — one-shot setup + troubleshoot for cpp-agent-lsp.
 # Usage:
 #   doctor.sh [--start-dir DIR] [--fix-user-lsp] [--write-project-clangd]
 #             [--profile large|ultra|minimal] [--json]
@@ -20,7 +20,7 @@ usage() {
   cat <<'EOF'
 Usage: doctor.sh [options]
 
-One-shot health check and guided repair for cpp-clangd.
+One-shot health check and guided repair for cpp-agent-lsp.
 
 Options:
   --start-dir DIR         Project to inspect (default: cwd)
@@ -58,7 +58,7 @@ START_DIR="$(cd "$START_DIR" && pwd)"
 actions=()
 level="OK"
 
-echo "=== cpp-clangd doctor ==="
+echo "=== cpp-agent-lsp doctor ==="
 echo "plugin_root: $PLUGIN_ROOT"
 echo "start_dir:   $START_DIR"
 echo "profile:     $PROFILE"
@@ -88,7 +88,7 @@ else
   level="FAIL"
   echo "FAIL: plugin .lsp.json args rejected by local clangd"
   echo "$probe_plugin"
-  actions+=("Upgrade/reinstall cpp-clangd (fixed flags in 1.0.1+) or run: doctor.sh --fix-user-lsp")
+  actions+=("Upgrade/reinstall cpp-agent-lsp (fixed flags in 1.0.1+) or run: doctor.sh --fix-user-lsp")
 fi
 echo
 
@@ -177,12 +177,12 @@ fi
 echo "--- grok config hints ---"
 cfg="${HOME}/.grok/config.toml"
 if [[ -f "$cfg" ]]; then
-  if grep -q 'cpp-clangd' "$cfg" 2>/dev/null; then
-    echo "OK: cpp-clangd mentioned in ~/.grok/config.toml"
+  if grep -q 'cpp-agent-lsp' "$cfg" 2>/dev/null; then
+    echo "OK: cpp-agent-lsp mentioned in ~/.grok/config.toml"
   else
     [[ "$level" == "OK" ]] && level="WARN"
-    echo "WARN: cpp-clangd not found in [plugins].enabled — add it and restart Grok"
-    actions+=('Add "cpp-clangd" to [plugins].enabled in ~/.grok/config.toml')
+    echo "WARN: cpp-agent-lsp not found in [plugins].enabled — add it and restart Grok"
+    actions+=('Add "cpp-agent-lsp" to [plugins].enabled in ~/.grok/config.toml')
   fi
   if grep -q 'lsp_tools\s*=\s*true' "$cfg" 2>/dev/null; then
     echo "OK: lsp_tools = true"

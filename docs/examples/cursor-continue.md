@@ -24,7 +24,7 @@ If using Cursor skills:
 
 ```bash
 mkdir -p .cursor/skills
-cp -a /path/to/cpp-clangd/skills/* .cursor/skills/
+cp -a /path/to/cpp-agent-lsp/skills/* .cursor/skills/
 ```
 
 ## Continue

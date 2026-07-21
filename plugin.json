@@ -1,21 +1,23 @@
 {
-  "name": "cpp-clangd",
-  "version": "1.0.1",
-  "description": "High-performance, privacy-first C++ language server powered by clangd. Optimized for large codebases and multi-repository workspaces. Works out of the box with Grok Build; portable core for other coding agents.",
+  "name": "cpp-agent-lsp",
+  "version": "1.1.0",
+  "description": "C++ language intelligence for coding agents (local clangd LSP). Primary host: Grok Build; portable core for other agents.",
   "author": {
-    "name": "cpp-clangd contributors",
-    "url": "https://github.com/nCoderX/cpp-clangd"
+    "name": "cpp-agent-lsp contributors",
+    "url": "https://github.com/nCoderX/cpp-agent-lsp"
   },
-  "homepage": "https://github.com/nCoderX/cpp-clangd",
-  "repository": "https://github.com/nCoderX/cpp-clangd",
+  "homepage": "https://github.com/nCoderX/cpp-agent-lsp",
+  "repository": "https://github.com/nCoderX/cpp-agent-lsp",
   "license": "MIT",
   "keywords": [
     "clangd",
-    "cpp-clangd",
+    "cpp-agent-lsp",
+    "coding agents",
     "c++ language server",
     "compile_commands",
     "cpp lsp",
-    "language-server"
+    "language-server",
+    "grok build"
   ],
   "category": "development"
 }

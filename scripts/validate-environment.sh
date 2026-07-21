@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# validate-environment.sh — environment health for cpp-clangd (local only).
+# validate-environment.sh — environment health for cpp-agent-lsp (local only).
 # Usage:
 #   validate-environment.sh [--json] [--quiet] [--hook] [--start-dir DIR]
 # Exit codes: 0 = OK or WARN (usable), 1 = FAIL (missing clangd or critical issue)
@@ -178,9 +178,9 @@ msg_join() {
 
 if [[ "$HOOK" -eq 1 ]]; then
   case "$level" in
-    OK)   echo "cpp-clangd: OK — clangd ready; compile DB ${db_kind:-none}; lsp-args OK" ;;
-    WARN) echo "cpp-clangd: WARN — $(msg_join)" ;;
-    FAIL) echo "cpp-clangd: FAIL — $(msg_join)" ;;
+    OK)   echo "cpp-agent-lsp: OK — clangd ready; compile DB ${db_kind:-none}; lsp-args OK" ;;
+    WARN) echo "cpp-agent-lsp: WARN — $(msg_join)" ;;
+    FAIL) echo "cpp-agent-lsp: FAIL — $(msg_join)" ;;
   esac
   [[ "$level" == "FAIL" ]] && exit 1
   exit 0
@@ -210,7 +210,7 @@ if [[ "$JSON" -eq 1 ]]; then
     "${PLUGIN_ROOT//\"/\\\"}"
 else
   if [[ "$QUIET" -eq 0 ]]; then
-    echo "=== cpp-clangd environment ==="
+    echo "=== cpp-agent-lsp environment ==="
     echo "level: $level"
     echo "start_dir: $START_DIR"
     echo "plugin_root: $PLUGIN_ROOT"

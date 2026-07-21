@@ -1,4 +1,4 @@
-# Project-level clangd configuration template (cpp-clangd plugin)
+# Project-level clangd configuration template (cpp-agent-lsp plugin)
 # Copy to your project root as `.clangd` or merge with an existing file.
 # Docs: https://clangd.llvm.org/config.html
 #

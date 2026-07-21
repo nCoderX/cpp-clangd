@@ -7,7 +7,7 @@ Copy or symlink:
 ```bash
 # Project scope example
 mkdir -p .claude/skills
-cp -a /path/to/cpp-clangd/skills/* .claude/skills/
+cp -a /path/to/cpp-agent-lsp/skills/* .claude/skills/
 ```
 
 Or install this repository as a Claude-compatible plugin if your host discovers
@@ -18,13 +18,13 @@ Or install this repository as a Claude-compatible plugin if your host discovers
 Skills reference:
 
 ```bash
-PLUGIN_ROOT="${GROK_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-/path/to/cpp-clangd}}"
+PLUGIN_ROOT="${GROK_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-/path/to/cpp-agent-lsp}}"
 ```
 
 When not loaded as a Grok/Claude plugin, set:
 
 ```bash
-export CLAUDE_PLUGIN_ROOT=/path/to/cpp-clangd
+export CLAUDE_PLUGIN_ROOT=/path/to/cpp-agent-lsp
 ```
 
 ## LSP

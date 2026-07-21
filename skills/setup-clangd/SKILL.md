@@ -1,9 +1,9 @@
 ---
 name: setup-clangd
 description: >
-  Install, locate, and verify clangd for the cpp-clangd plugin. Use when clangd
+  Install, locate, and verify clangd for the cpp-agent-lsp plugin. Use when clangd
   is missing, version is too old, C++ LSP will not start, the user asks to set
-  up clangd / C++ language server / cpp-clangd, or validate-environment reports
+  up clangd / C++ language server / cpp-agent-lsp, or validate-environment reports
   FAIL for clangd. Covers PATH discovery, install options, compile database
   presence, optional .clangd generation, and Grok lsp_tools enablement.
 ---
@@ -17,7 +17,7 @@ Make the environment ready for production C++ intelligence via clangd.
 ```bash
 PLUGIN_ROOT="${GROK_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-}}"
 SCRIPTS="${PLUGIN_ROOT}/scripts"
-# Fallback: path to the installed/cloned cpp-clangd repo
+# Fallback: path to the installed/cloned cpp-agent-lsp repo
 ```
 
 ## Step 2 — Detect clangd
@@ -106,15 +106,15 @@ Confirm with the user (do not silently edit global config unless asked):
 1. **Install + trust**
 
    ```bash
-   grok plugin install nCoderX/cpp-clangd --trust
-   # or local: grok plugin install /path/to/cpp-clangd --trust
+   grok plugin install nCoderX/cpp-agent-lsp --trust
+   # or local: grok plugin install /path/to/cpp-agent-lsp --trust
    ```
 
 2. **Enable plugin** in `~/.grok/config.toml`:
 
    ```toml
    [plugins]
-   enabled = ["cpp-clangd"]  # merge with existing list
+   enabled = ["cpp-agent-lsp"]  # merge with existing list
    ```
 
 3. **Enable LSP tools** (for active queries: goToDefinition, hover, …):

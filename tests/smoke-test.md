@@ -1,11 +1,11 @@
-# Smoke test — cpp-clangd
+# Smoke test — cpp-agent-lsp
 
 Run after install or before release.
 
 ## Plugin packaging
 
 ```bash
-cd /path/to/cpp-clangd
+cd /path/to/cpp-agent-lsp
 grok plugin validate .
 ```
 
@@ -41,10 +41,10 @@ Negative checks (must FAIL when clangd ≥ 18):
 ## Grok session (manual)
 
 1. `grok plugin install . --trust`  
-2. Enable `cpp-clangd` + `lsp_tools`  
+2. Enable `cpp-agent-lsp` + `lsp_tools`  
 3. Open a `.cpp` file with a good compile DB  
 4. Use `lsp` tool: hover + goToDefinition on a known symbol  
-5. Confirm SessionStart prints `cpp-clangd: OK|WARN|FAIL` once  
+5. Confirm SessionStart prints `cpp-agent-lsp: OK|WARN|FAIL` once  
 
 ## Privacy spot-check
 

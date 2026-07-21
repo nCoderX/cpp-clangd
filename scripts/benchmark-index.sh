@@ -56,7 +56,7 @@ echo "Running: clangd --check=$FILE  (this may take a while on cold caches)"
 
 start=$(date +%s.%N)
 set +e
-"$clangd_path" --check="$FILE" --enable-config --log=error >/tmp/cpp-clangd-bench.out 2>/tmp/cpp-clangd-bench.err
+"$clangd_path" --check="$FILE" --enable-config --log=error >/tmp/cpp-agent-lsp-bench.out 2>/tmp/cpp-agent-lsp-bench.err
 rc=$?
 set -e
 end=$(date +%s.%N)
@@ -67,7 +67,7 @@ echo "exit_code: $rc"
 echo "elapsed_sec: $elapsed"
 if [[ $rc -ne 0 ]]; then
   echo "stderr (tail):"
-  tail -n 20 /tmp/cpp-clangd-bench.err 2>/dev/null || true
+  tail -n 20 /tmp/cpp-agent-lsp-bench.err 2>/dev/null || true
   exit "$rc"
 fi
 echo "OK"

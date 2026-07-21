@@ -1,15 +1,15 @@
 ---
-name: cpp-clangd
+name: cpp-agent-lsp
 description: >
-  Router skill for the cpp-clangd plugin — high-performance local C++ language
+  Router skill for the cpp-agent-lsp plugin — high-performance local C++ language
   intelligence via clangd for Grok Build and other agents. Use when working on
   C/C++ code, when go-to-definition/references/hover/diagnostics fail, when the
   user mentions clangd, compile_commands.json, C++ LSP, IntelliSense, multi-repo
-  C++ workspaces, or runs /cpp-clangd. Points to setup, compile-commands,
+  C++ workspaces, or runs /cpp-agent-lsp. Points to setup, compile-commands,
   diagnose, optimize, and multi-repo skills.
 ---
 
-# cpp-clangd (router)
+# cpp-agent-lsp (router)
 
 Privacy-first C++ language server integration powered by **local clangd**.
 No network, no telemetry. Default performance profile: **large**.
@@ -19,7 +19,7 @@ No network, no telemetry. Default performance profile: **large**.
 ```bash
 PLUGIN_ROOT="${GROK_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-}}"
 # If empty, resolve from this skill's plugin checkout, e.g.:
-# PLUGIN_ROOT=/path/to/cpp-clangd
+# PLUGIN_ROOT=/path/to/cpp-agent-lsp
 SCRIPTS="${PLUGIN_ROOT}/scripts"
 ```
 

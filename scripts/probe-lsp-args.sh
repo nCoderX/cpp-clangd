@@ -237,7 +237,7 @@ try:
             "processId": os.getpid(),
             "rootUri": None,
             "capabilities": {},
-            "clientInfo": {"name": "cpp-clangd-probe", "version": "1"},
+            "clientInfo": {"name": "cpp-agent-lsp-probe", "version": "1"},
         },
     })
     msg, err = read_message(deadline)

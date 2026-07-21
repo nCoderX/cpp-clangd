@@ -1,8 +1,8 @@
-# Porting Guide — cpp-clangd
+# Porting Guide — cpp-agent-lsp
 
-The plugin is structured so **Grok Build** is the primary integration, while
-**core assets** remain usable in any environment that can launch clangd or load
-markdown skills.
+**cpp-agent-lsp** is a **C++ LSP package for coding agents**. **Grok Build** is
+the primary (first-class) host; the same core runs under other agents and generic
+LSP clients that can spawn clangd or load markdown skills.
 
 ## What to reuse everywhere (core)
 

@@ -29,7 +29,7 @@ over stdio.
 ## Project files
 
 ```bash
-# From cpp-clangd checkout
+# From cpp-agent-lsp checkout
 ./scripts/generate-clangd-config.sh --profile large --dir /path/to/project --write
 # Ensure compile_commands.json exists at project root or under build/
 ```

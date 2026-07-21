@@ -16,8 +16,8 @@ to ship in plugin `.lsp.json`.
 ### A. Baseline
 
 ```bash
-cd /path/to/cpp-clangd
-cp .lsp.json /tmp/cpp-clangd-lsp.baseline.json
+cd /path/to/cpp-agent-lsp
+cp .lsp.json /tmp/cpp-agent-lsp-lsp.baseline.json
 grok plugin validate .
 ```
 
@@ -46,7 +46,7 @@ print('wrote rootMarkers probe into .lsp.json')
 PY
 grok plugin validate .
 # Note pass/fail. Restore baseline afterwards.
-cp /tmp/cpp-clangd-lsp.baseline.json .lsp.json
+cp /tmp/cpp-agent-lsp-lsp.baseline.json .lsp.json
 ```
 
 ### C. Runtime (when available)
