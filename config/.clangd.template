@@ -1,0 +1,46 @@
+# Project-level clangd configuration template (cpp-clangd plugin)
+# Copy to your project root as `.clangd` or merge with an existing file.
+# Docs: https://clangd.llvm.org/config.html
+#
+# This file is 100% local. clangd reads it from the project root (and parents).
+# Prefer CompileFlags and Index tuning here; keep CLI flags in the LSP client
+# (plugin .lsp.json / user lsp.json) for process-wide defaults.
+
+# --- Global defaults ---------------------------------------------------------
+
+CompileFlags:
+  # Uncomment to force a standard when the compile database is incomplete:
+  # Add: [-std=c++20]
+  # Remove: [-W*]   # rarely needed; prefer fixing the database
+
+Index:
+  # Build: background index (default for large/ultra profiles)
+  # Skip: disable background index (pairs with minimal profile)
+  Background: Build
+
+Diagnostics:
+  # UnusedIncludes can be expensive / noisy on large codebases.
+  UnusedIncludes: None
+  # ClangTidy is often costly; enable selectively if your team relies on it.
+  # ClangTidy:
+  #   Add: [bugprone-*, performance-*]
+  #   Remove: [modernize-*]
+
+# --- Exclude generated / third-party trees from heavy work --------------------
+# Adjust paths to match your repository layout.
+
+---
+If:
+  PathMatch: .*/(third_party|external|3rdparty|vendor|vcpkg|vcpkg_installed|_deps|\.cache|node_modules)/.*
+Index:
+  Background: Skip
+Diagnostics:
+  Suppress: "*"
+
+---
+If:
+  PathMatch: .*/(build|build-.*|cmake-build-.*|out|Debug|Release|_build)/.*
+Index:
+  Background: Skip
+Diagnostics:
+  Suppress: "*"

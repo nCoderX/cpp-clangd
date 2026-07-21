@@ -1,0 +1,25 @@
+# Editor / OS
+.DS_Store
+*~
+*.swp
+.idea/
+.vscode/
+*.code-workspace
+
+# Local probes and temp
+/tmp/
+*.tmp
+.probe-*/
+
+# clangd / build artifacts if someone runs tools in-tree
+.cache/
+compile_commands.json
+compile_flags.txt
+.clangd
+
+# Python / shell noise
+__pycache__/
+*.pyc
+
+# Local override configs (keep examples tracked under docs/)
+.lsp.local.json

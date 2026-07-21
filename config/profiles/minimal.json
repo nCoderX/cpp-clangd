@@ -1,0 +1,24 @@
+{
+  "name": "minimal",
+  "description": "Lightweight profile for small projects, CI agents, or constrained environments.",
+  "recommendedWhen": "Tiny libraries, header-only demos, or when background indexing is undesirable.",
+  "args": [
+    "--clang-tidy=0",
+    "--header-insertion=never",
+    "--completion-style=detailed",
+    "--function-arg-placeholders",
+    "--limit-results=50",
+    "--limit-references=50",
+    "--pch-storage=memory",
+    "-j=1",
+    "--log=error",
+    "--enable-config"
+  ],
+  "clangdYamlHints": {
+    "Index.Background": "Skip",
+    "notes": [
+      "No --background-index: indexing is more on-demand.",
+      "Prefer compile_flags.txt for very small projects without a build graph."
+    ]
+  }
+}

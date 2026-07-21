@@ -1,0 +1,24 @@
+{
+  "name": "default",
+  "description": "Alias of the large profile — the plugin's shipped default for Grok Build.",
+  "recommendedWhen": "When you want explicit 'default' naming; behavior matches large.",
+  "inherits": "large",
+  "args": [
+    "--background-index",
+    "--clang-tidy=0",
+    "--header-insertion=never",
+    "--completion-style=detailed",
+    "--function-arg-placeholders",
+    "--limit-results=100",
+    "--limit-references=200",
+    "--pch-storage=memory",
+    "--ranking-model=decision_forest",
+    "-j=0",
+    "--log=error",
+    "--pretty",
+    "--enable-config"
+  ],
+  "clangdYamlHints": {
+    "Index.Background": "Build"
+  }
+}

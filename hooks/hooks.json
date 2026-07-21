@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'ROOT=\"${GROK_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-}}\"; if [ -n \"$ROOT\" ] && [ -x \"$ROOT/scripts/validate-environment.sh\" ]; then \"$ROOT/scripts/validate-environment.sh\" --hook --start-dir \"${GROK_PROJECT_DIR:-$PWD}\" || true; fi'"
+          }
+        ]
+      }
+    ]
+  }
+}

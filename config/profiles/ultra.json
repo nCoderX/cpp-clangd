@@ -1,0 +1,39 @@
+{
+  "name": "ultra",
+  "description": "Aggressive limits for extreme codebases (1M+ LOC, heavy templates, huge monorepos, tight RAM).",
+  "recommendedWhen": "Memory pressure, multi-million-line monorepos, or first-query latency still high after a healthy compile_commands.json.",
+  "args": [
+    "--background-index",
+    "--clang-tidy=0",
+    "--header-insertion=never",
+    "--completion-style=detailed",
+    "--function-arg-placeholders",
+    "--limit-results=50",
+    "--limit-references=100",
+    "--pch-storage=disk",
+    "--ranking-model=decision_forest",
+    "-j=0",
+    "--log=error",
+    "--pretty",
+    "--enable-config"
+  ],
+  "clangdYamlHints": {
+    "Index.Background": "Build",
+    "notes": [
+      "Use disk PCH to reduce peak RSS under heavy template work.",
+      "Exclude third_party/, external/, build/, vcpkg/, .cache/ via .clangd PathMatch.",
+      "Consider CompileFlags.Remove for noisy generated includes if needed."
+    ]
+  },
+  "suggestedExcludes": [
+    "third_party",
+    "external",
+    "build",
+    "out",
+    "vcpkg",
+    "vcpkg_installed",
+    "_deps",
+    ".cache",
+    "node_modules"
+  ]
+}

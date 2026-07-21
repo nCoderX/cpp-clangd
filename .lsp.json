@@ -1,0 +1,48 @@
+{
+  "clangd": {
+    "command": "clangd",
+    "args": [
+      "--background-index",
+      "--clang-tidy=0",
+      "--header-insertion=never",
+      "--completion-style=detailed",
+      "--function-arg-placeholders",
+      "--limit-results=100",
+      "--limit-references=200",
+      "--pch-storage=memory",
+      "--ranking-model=decision_forest",
+      "-j=0",
+      "--log=error",
+      "--pretty",
+      "--enable-config"
+    ],
+    "extensionToLanguage": {
+      ".c": "c",
+      ".h": "c",
+      ".cc": "cpp",
+      ".cpp": "cpp",
+      ".cxx": "cpp",
+      ".C": "cpp",
+      ".c++": "cpp",
+      ".hh": "cpp",
+      ".hpp": "cpp",
+      ".hxx": "cpp",
+      ".h++": "cpp",
+      ".ipp": "cpp",
+      ".tcc": "cpp",
+      ".inl": "cpp",
+      ".inc": "cpp",
+      ".cppm": "cpp",
+      ".ccm": "cpp",
+      ".ixx": "cpp",
+      ".mxx": "cpp",
+      ".cu": "cpp",
+      ".cuh": "cpp"
+    },
+    "transport": "stdio",
+    "startupTimeout": 60000,
+    "shutdownTimeout": 10000,
+    "restartOnCrash": true,
+    "maxRestarts": 3
+  }
+}

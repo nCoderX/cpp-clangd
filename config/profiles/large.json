@@ -1,0 +1,28 @@
+{
+  "name": "large",
+  "description": "Recommended default for real-world C++ projects (tens to hundreds of thousands of lines, multi-directory builds).",
+  "recommendedWhen": "Most production codebases. Good balance of completeness and resource use.",
+  "args": [
+    "--background-index",
+    "--clang-tidy=0",
+    "--header-insertion=never",
+    "--completion-style=detailed",
+    "--function-arg-placeholders",
+    "--limit-results=100",
+    "--limit-references=200",
+    "--pch-storage=memory",
+    "--ranking-model=decision_forest",
+    "-j=0",
+    "--log=error",
+    "--pretty",
+    "--enable-config"
+  ],
+  "clangdYamlHints": {
+    "Index.Background": "Build",
+    "Diagnostics.UnusedIncludes": "None",
+    "notes": [
+      "clang-tidy is disabled on the CLI for performance; enable per-project via .clangd if needed.",
+      "Prefer project .clangd for CompileFlags and PathMatch exclusions."
+    ]
+  }
+}

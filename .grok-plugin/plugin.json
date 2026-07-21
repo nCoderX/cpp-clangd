@@ -1,0 +1,21 @@
+{
+  "name": "cpp-clangd",
+  "version": "1.0.0",
+  "description": "High-performance, privacy-first C++ language server powered by clangd. Optimized for large codebases and multi-repository workspaces. Works out of the box with Grok Build; portable core for other coding agents.",
+  "author": {
+    "name": "cpp-clangd contributors",
+    "url": "https://github.com/nCoderX/cpp-clangd"
+  },
+  "homepage": "https://github.com/nCoderX/cpp-clangd",
+  "repository": "https://github.com/nCoderX/cpp-clangd",
+  "license": "MIT",
+  "keywords": [
+    "clangd",
+    "cpp-clangd",
+    "c++ language server",
+    "compile_commands",
+    "cpp lsp",
+    "language-server"
+  ],
+  "category": "development"
+}
