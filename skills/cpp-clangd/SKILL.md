@@ -27,6 +27,8 @@ SCRIPTS="${PLUGIN_ROOT}/scripts"
 
 ```bash
 "$SCRIPTS/validate-environment.sh" --start-dir "$PWD"
+"$SCRIPTS/doctor.sh" --start-dir "$PWD"          # guided summary
+"$SCRIPTS/probe-lsp-args.sh" --profile large     # flags must initialize
 ```
 
 Interpret:
@@ -34,6 +36,7 @@ Interpret:
 | Level | Action |
 |-------|--------|
 | FAIL (no clangd) | Load **setup-clangd** |
+| FAIL (LSP args probe) | `doctor.sh --fix-user-lsp` then restart Grok; see **diagnose-cpp-lsp** symptom H |
 | WARN (no compile DB) | Load **generate-compile-commands** |
 | WARN (huge TU count) | Load **optimize-for-large-codebase** (ultra) |
 | Multi-root / monorepo pain | Load **multi-repo-setup** |
@@ -60,6 +63,7 @@ Interpret:
 ## Success checklist
 
 - [ ] `clangd --version` ≥ 18 (prefer ≥ 20)
+- [ ] `probe-lsp-args.sh` / doctor reports LSP initialize OK
 - [ ] Valid `compile_commands.json` (or deliberate `compile_flags.txt`)
 - [ ] Plugin enabled + trusted
 - [ ] `lsp_tools` enabled when active queries are needed

@@ -24,7 +24,7 @@ Heuristics:
 | Signal | Suggestion |
 |--------|------------|
 | entries ≈ ≥ 8000 | ultra profile |
-| RSS / swap thrash during index | `--pch-storage=disk`, reduce `-j` |
+| RSS / swap thrash during index | `--pch-storage=disk`, add explicit `-j=N` (N≥1; never 0) |
 | Heavy `third_party/` noise | `.clangd` PathMatch exclusions |
 | Small project, agent in CI | minimal profile |
 
@@ -51,16 +51,17 @@ Restart the Grok session after changing LSP config.
 --clang-tidy=0
 --header-insertion=never
 --completion-style=detailed
---function-arg-placeholders
+--function-arg-placeholders=1
 --limit-results=50
 --limit-references=100
 --pch-storage=disk
 --ranking-model=decision_forest
--j=0
 --log=error
 --pretty
 --enable-config
 ```
+
+Optional under memory pressure: add `-j=2` (or similar). **Never** `-j=0`.
 
 ## Step 3 — Project `.clangd` exclusions
 

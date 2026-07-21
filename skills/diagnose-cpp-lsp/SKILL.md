@@ -146,12 +146,32 @@ If a user override re-enabled header insertion, restore `never` for agent workfl
 
 ## Symptom H — clangd will not start in Grok
 
+Error often looks like: **`No LSP servers started successfully`**.
+
 1. `command -v clangd` fails → **setup-clangd**.
-2. Absolute path needed → project/user `lsp.json` with absolute `command`.
-3. Plugin not trusted → install with `--trust`.
-4. Plugin disabled → add to `[plugins].enabled`.
-5. Conflicting empty project `lsp.json` → fix or remove.
-6. Check Grok logs for `LspServerFailed` / startup timeout — increase
+2. **Probe flags against local clangd** (most common after clangd upgrades):
+
+   ```bash
+   "$SCRIPTS/probe-lsp-args.sh" --from-lsp-json "$PLUGIN_ROOT/.lsp.json"
+   "$SCRIPTS/probe-lsp-args.sh" --from-lsp-json ~/.grok/lsp.json   # if present
+   ```
+
+   Fatal examples on clangd 18+:
+   - `-j=0` → worker threads cannot be 0
+   - bare `--function-arg-placeholders` → requires `=0` or `=1`
+
+   Quick repair:
+
+   ```bash
+   "$SCRIPTS/doctor.sh" --start-dir "$PWD" --fix-user-lsp
+   # then restart the Grok session
+   ```
+
+3. Absolute path needed → project/user `lsp.json` with absolute `command`.
+4. Plugin not trusted → install with `--trust`.
+5. Plugin disabled → add to `[plugins].enabled`.
+6. Conflicting empty/broken project `lsp.json` → fix or remove.
+7. Check Grok logs for `LspServerFailed` / startup timeout — increase
    `startupTimeout` in override if needed (plugin default 60000).
 
 ---
@@ -160,11 +180,12 @@ If a user override re-enabled header insertion, restore `never` for agent workfl
 
 ```bash
 "$SCRIPTS/benchmark-index.sh" --file path/to/some.cpp "$PWD"
+"$SCRIPTS/doctor.sh" --start-dir "$PWD"
 ```
 
 ## Escalation order
 
-1. validate-environment  
+1. `doctor.sh` / validate-environment + **probe-lsp-args**  
 2. fix compile database  
 3. fix clangd version/path  
 4. tune profile / `.clangd`  

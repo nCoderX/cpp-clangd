@@ -70,8 +70,16 @@ ln -sf build/compile_commands.json compile_commands.json
 ```bash
 # From the plugin directory or via GROK_PLUGIN_ROOT after install
 ./scripts/validate-environment.sh --start-dir /path/to/your/cpp/project
+./scripts/probe-lsp-args.sh --from-lsp-json .lsp.json   # must print OK
+./scripts/doctor.sh --start-dir /path/to/your/cpp/project
 ```
 
+If Grok reports **`No LSP servers started successfully`**, run:
+
+```bash
+./scripts/doctor.sh --start-dir /path/to/your/cpp/project --fix-user-lsp
+# then fully restart the Grok session
+```
 ---
 
 ## How it works
@@ -159,6 +167,21 @@ Closest valid `compile_commands.json` wins. Prefer root symlinks for monorepos.
 
 Full playbook: skill **`generate-compile-commands`**.
 
+### nCoderX hosts (GCC 16.1 + vcpkg)
+
+On machines provisioned with [ncoderx-dev-infra](https://github.com/nCoderX/ncoderx-dev-infra):
+
+```bash
+export VCPKG_ROOT="${VCPKG_ROOT:-$HOME/dev/tools/vcpkg}"
+~/git/ncoderx-dev-infra/bin/generate-compile-commands-all.sh --list
+~/git/ncoderx-dev-infra/bin/generate-compile-commands-all.sh --symlink-only
+~/git/ncoderx-dev-infra/bin/generate-compile-commands-all.sh
+```
+
+That script sources shared vcpkg/ccache helpers, prefers `/opt/gcc-16.1`, runs
+`cmake --preset dev` (or `default`) when needed, and symlinks `compile_commands.json`
+to each repo root for clangd.
+
 ---
 
 ## Skills (agent playbooks)
@@ -182,7 +205,9 @@ All scripts are **offline** (`bash`, no network):
 |--------|------|
 | `resolve-clangd.sh` | Find clangd + version |
 | `find-compile-commands.sh` | Discover compile DB / flags |
-| `validate-environment.sh` | Health report (also SessionStart hook) |
+| `validate-environment.sh` | Health report + **LSP args probe** (also SessionStart hook) |
+| `probe-lsp-args.sh` | Confirm a flag set answers LSP `initialize` |
+| `doctor.sh` | One-shot diagnose + optional `~/.grok/lsp.json` repair |
 | `generate-clangd-config.sh` | Emit `.clangd` / LSP args for a profile |
 | `benchmark-index.sh` | Optional local `--check` timing |
 
@@ -190,8 +215,24 @@ All scripts are **offline** (`bash`, no network):
 
 ## Troubleshooting
 
-1. Run `./scripts/validate-environment.sh`  
-2. Follow the skill suggested by the level (setup / generate / diagnose / optimize / multi-repo)  
+1. Run `./scripts/doctor.sh --start-dir /path/to/project`  
+2. If level is FAIL on **LSP args**, run `doctor.sh --fix-user-lsp` and **restart Grok**  
+3. Follow the skill suggested by the remaining level (setup / generate / diagnose / optimize / multi-repo)
+
+### “No LSP servers started successfully”
+
+Usually **bad CLI flags**, not a missing binary:
+
+| Bad flag (clangd 18+) | Fix |
+|-----------------------|-----|
+| `-j=0` | Omit `-j` or use `-j=N` with N≥1 |
+| bare `--function-arg-placeholders` | Use `--function-arg-placeholders=1` |
+
+Shipped **1.0.1+** profiles are fixed. Confirm with:
+
+```bash
+./scripts/probe-lsp-args.sh --profile large
+``` 
 3. Read [docs/GROK-BUILD-LIMITATIONS.md](docs/GROK-BUILD-LIMITATIONS.md) for client-side gaps  
 4. Confirm `lsp_tools` and plugin trust/enable  
 

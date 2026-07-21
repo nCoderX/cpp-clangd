@@ -6,7 +6,7 @@
     "--clang-tidy=0",
     "--header-insertion=never",
     "--completion-style=detailed",
-    "--function-arg-placeholders",
+    "--function-arg-placeholders=1",
     "--limit-results=50",
     "--limit-references=50",
     "--pch-storage=memory",

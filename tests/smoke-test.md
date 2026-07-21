@@ -16,11 +16,20 @@ Expected: manifest valid; skills + hooks + LSP components discovered.
 ```bash
 ./scripts/resolve-clangd.sh --json "$PWD" || true   # may FAIL if clangd missing
 ./scripts/find-compile-commands.sh --json /path/to/cpp/project || true
+./scripts/probe-lsp-args.sh --profile large         # must OK when clangd installed
+./scripts/probe-lsp-args.sh --from-lsp-json .lsp.json
 ./scripts/validate-environment.sh --start-dir /path/to/cpp/project || true
+./scripts/doctor.sh --start-dir /path/to/cpp/project || true
 ./scripts/generate-clangd-config.sh --profile large --print-lsp-args
 ./scripts/generate-clangd-config.sh --profile ultra --print-lsp-args
 ```
 
+Negative checks (must FAIL when clangd ≥ 18):
+
+```bash
+./scripts/probe-lsp-args.sh -- -j=0 && exit 1 || true
+./scripts/probe-lsp-args.sh -- --function-arg-placeholders && exit 1 || true
+```
 ## Optional live C++ project
 
 ```bash

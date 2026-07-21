@@ -114,22 +114,33 @@ if [[ "$WRITE" -eq 1 ]]; then
     cp "$template" "$target"
   fi
 
-  # Optionally inject CompileCommands dir if we can find one
+  # Optionally inject CompilationDatabase only when the DB is NOT already
+  # discoverable at the project root (clangd finds ./compile_commands.json itself).
   set +e
   find_out="$("${SCRIPT_DIR}/find-compile-commands.sh" --json "$OUT_DIR" 2>/dev/null)"
   find_rc=$?
   set -e
   if [[ $find_rc -eq 0 ]]; then
-    db_dir="$(printf '%s' "$find_out" | sed -n 's/.*"directory":"\([^"]*\)".*/\1/p')"
-    kind="$(printf '%s' "$find_out" | sed -n 's/.*"kind":"\([^"]*\)".*/\1/p')"
-    if [[ "$kind" == "compile_commands" && -n "$db_dir" && "$db_dir" != "$OUT_DIR" ]]; then
-      {
-        echo ""
-        echo "# Auto-added by generate-clangd-config.sh — compile database directory"
-        echo "CompileFlags:"
-        echo "  CompilationDatabase: ${db_dir}"
-      } >>"$target"
-      echo "Linked CompilationDatabase: $db_dir"
+    if command -v python3 >/dev/null 2>&1; then
+      db_path="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1]).get("path") or "")' "$find_out")"
+      db_dir="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1]).get("directory") or "")' "$find_out")"
+      kind="$(python3 -c 'import json,sys; print(json.loads(sys.argv[1]).get("kind") or "")' "$find_out")"
+    else
+      db_path=""; db_dir=""; kind=""
+    fi
+    root_db="${OUT_DIR}/compile_commands.json"
+    if [[ "$kind" == "compile_commands" && -n "$db_dir" ]]; then
+      if [[ -f "$root_db" || -L "$root_db" ]]; then
+        echo "Root compile_commands.json present — not pinning CompilationDatabase (clangd will discover it)."
+      elif [[ "$db_dir" != "$OUT_DIR" ]]; then
+        {
+          echo ""
+          echo "# Auto-added by generate-clangd-config.sh — compile database directory"
+          echo "CompileFlags:"
+          echo "  CompilationDatabase: ${db_dir}"
+        } >>"$target"
+        echo "Linked CompilationDatabase: $db_dir (from $db_path)"
+      fi
     fi
   fi
 

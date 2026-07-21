@@ -25,8 +25,11 @@ Checks:
   - compile_commands.json / compile_flags.txt (find-compile-commands.sh)
   - optional .clangd presence
   - large-project heuristic (suggest ultra profile)
+  - LSP args probe (plugin/user/project .lsp.json must initialize)
 
 --hook: compact one-line output for SessionStart
+
+For guided repair: scripts/doctor.sh --start-dir DIR [--fix-user-lsp]
 EOF
 }
 
@@ -131,6 +134,38 @@ else
   messages+=("No .clangd found (optional). Generate with: scripts/generate-clangd-config.sh")
 fi
 
+# --- LSP args probe (plugin + overrides) ---
+# Catches fatal flag sets that still leave resolve-clangd "OK" (e.g. -j=0 on clangd 23).
+lsp_probe_ok=true
+lsp_probe_detail=""
+if [[ -x "${SCRIPT_DIR}/probe-lsp-args.sh" && -n "$clangd_path" ]]; then
+  probe_target=""
+  # Prefer highest-priority Grok override if present (project > user > plugin)
+  if [[ -f "${START_DIR}/.grok/lsp.json" ]]; then
+    probe_target="${START_DIR}/.grok/lsp.json"
+  elif [[ -f "${HOME}/.grok/lsp.json" ]]; then
+    probe_target="${HOME}/.grok/lsp.json"
+  elif [[ -f "${PLUGIN_ROOT}/.lsp.json" ]]; then
+    probe_target="${PLUGIN_ROOT}/.lsp.json"
+  fi
+  if [[ -n "$probe_target" ]]; then
+    set +e
+    probe_json="$("${SCRIPT_DIR}/probe-lsp-args.sh" --json --from-lsp-json "$probe_target" 2>/dev/null)"
+    probe_rc=$?
+    set -e
+    if [[ $probe_rc -ne 0 ]]; then
+      lsp_probe_ok=false
+      level="FAIL"
+      err="$(printf '%s' "$probe_json" | sed -n 's/.*"error":"\([^"]*\)".*/\1/p')"
+      messages+=("LSP args probe FAILED for ${probe_target}: ${err:-initialize failed}. Run scripts/doctor.sh --fix-user-lsp")
+      lsp_probe_detail="${probe_target}"
+    else
+      messages+=("LSP args probe OK (${probe_target}).")
+      lsp_probe_detail="${probe_target}"
+    fi
+  fi
+fi
+
 # --- Grok hints (informational) ---
 if [[ -n "${GROK_PLUGIN_ROOT:-}${CLAUDE_PLUGIN_ROOT:-}" ]]; then
   messages+=("Plugin root detected (GROK/CLAUDE_PLUGIN_ROOT).")
@@ -143,7 +178,7 @@ msg_join() {
 
 if [[ "$HOOK" -eq 1 ]]; then
   case "$level" in
-    OK)   echo "cpp-clangd: OK — clangd ready; compile DB ${db_kind:-none}" ;;
+    OK)   echo "cpp-clangd: OK — clangd ready; compile DB ${db_kind:-none}; lsp-args OK" ;;
     WARN) echo "cpp-clangd: WARN — $(msg_join)" ;;
     FAIL) echo "cpp-clangd: FAIL — $(msg_join)" ;;
   esac
@@ -161,7 +196,7 @@ if [[ "$JSON" -eq 1 ]]; then
     msgs_json+="\"${m_esc}\""
   done
   msgs_json+="]"
-  printf '{"level":"%s","clangd_path":"%s","clangd_major":%s,"db_path":"%s","db_kind":"%s","db_entries":%s,"suggest_ultra":%s,"messages":%s,"plugin_root":"%s"}\n' \
+  printf '{"level":"%s","clangd_path":"%s","clangd_major":%s,"db_path":"%s","db_kind":"%s","db_entries":%s,"suggest_ultra":%s,"lsp_probe_ok":%s,"lsp_probe_source":"%s","messages":%s,"plugin_root":"%s"}\n' \
     "$level" \
     "${clangd_path//\"/\\\"}" \
     "${clangd_major:-null}" \
@@ -169,6 +204,8 @@ if [[ "$JSON" -eq 1 ]]; then
     "${db_kind}" \
     "${db_entries}" \
     "$suggest_ultra" \
+    "$lsp_probe_ok" \
+    "${lsp_probe_detail//\"/\\\"}" \
     "$msgs_json" \
     "${PLUGIN_ROOT//\"/\\\"}"
 else
@@ -179,11 +216,15 @@ else
     echo "plugin_root: $PLUGIN_ROOT"
     [[ -n "$clangd_path" ]] && echo "clangd: $clangd_path (major ${clangd_major:-?})"
     [[ -n "$db_path" ]] && echo "database: $db_path ($db_kind, entries≈$db_entries)"
+    [[ -n "$lsp_probe_detail" ]] && echo "lsp_args: $lsp_probe_detail (ok=$lsp_probe_ok)"
     [[ "$suggest_ultra" == true ]] && echo "suggest_profile: ultra"
     echo "messages:"
     for m in "${messages[@]}"; do
       echo "  - $m"
     done
+    if [[ "$level" == "FAIL" ]]; then
+      echo "repair: ${PLUGIN_ROOT}/scripts/doctor.sh --start-dir \"${START_DIR}\" --fix-user-lsp"
+    fi
     echo "=============================="
   else
     echo "level: $level"

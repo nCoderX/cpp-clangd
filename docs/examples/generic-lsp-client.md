@@ -14,12 +14,11 @@ over stdio.
       "--clang-tidy=0",
       "--header-insertion=never",
       "--completion-style=detailed",
-      "--function-arg-placeholders",
+      "--function-arg-placeholders=1",
       "--limit-results=100",
       "--limit-references=200",
       "--pch-storage=memory",
       "--ranking-model=decision_forest",
-      "-j=0",
       "--log=error",
       "--enable-config"
     ]

@@ -6,11 +6,11 @@ with a project `.clangd` file (`config/.clangd.template`) for best results.
 ## Profile summary
 
 | Profile   | Background index | PCH storage | Result limits | Typical use |
-|-----------|------------------|-------------|---------------|-------------|
-| `minimal` | off              | memory      | 50 / 50       | Small trees, CI |
-| `default` | on               | memory      | 100 / 200     | Same as large |
-| `large`   | on               | memory      | 100 / 200     | **Shipped default** |
-| `ultra`   | on               | disk        | 50 / 100      | Huge monorepos / low RAM |
+|-----------|------------------|-------------|----------------|-------------|
+| `minimal` | off              | memory      | 50 / 50        | Small trees, CI |
+| `default` | on               | memory      | 100 / 200      | Same as large |
+| `large`   | on               | memory      | 100 / 200      | **Shipped default** |
+| `ultra`   | on               | disk        | 50 / 100       | Huge monorepos / low RAM |
 
 ## Core flags (large / default)
 
@@ -20,15 +20,33 @@ with a project `.clangd` file (`config/.clangd.template`) for best results.
 | `--clang-tidy=0` | Disable clang-tidy on the CLI (often very expensive). Enable via `.clangd` if needed. |
 | `--header-insertion=never` | Avoid surprising `#include` rewrites during completion. |
 | `--completion-style=detailed` | Richer completion labels for agent and human readability. |
-| `--function-arg-placeholders` | Argument placeholders in snippets. |
+| `--function-arg-placeholders=1` | Argument placeholders in snippets (**value required** on clangd 18+). |
 | `--limit-results=100` | Cap completion/result fan-out. |
 | `--limit-references=200` | Cap find-references work. |
 | `--pch-storage=memory` | Fast PCH; higher peak RSS. Use `disk` under memory pressure (`ultra`). |
 | `--ranking-model=decision_forest` | Better completion ranking when available. |
-| `-j=0` | Let clangd choose parallelism (typically based on hardware). |
 | `--log=error` | Keep logs quiet for agent sessions. |
 | `--pretty` | Pretty-print LSP JSON (debuggable; negligible cost for agent tooling). |
 | `--enable-config` | Honor project/user `.clangd` config files. |
+
+### Parallelism (`-j`)
+
+| Do | Don't |
+|----|--------|
+| Omit `-j` and let clangd pick a default (shipped **large** / **ultra**) | **`-j=0`** — **fatal** on clangd 18+ (`A number of worker threads cannot be 0`) |
+| Use `-j=1` for minimal / CI | Assume `-j=0` means “auto” (that myth is wrong on modern clangd) |
+| Use an explicit `-j=N` (e.g. 2–8) when tuning RAM | |
+
+### Placeholders
+
+Always pass a value:
+
+```text
+--function-arg-placeholders=1   # enabled
+--function-arg-placeholders=0   # disabled
+```
+
+A bare `--function-arg-placeholders` **fails startup** on modern clangd.
 
 ## Useful optional flags (not default)
 
@@ -39,6 +57,15 @@ with a project `.clangd` file (`config/.clangd.template`) for best results.
 | `--config-file=<path>` | Force a specific config file. |
 | `--all-scopes-completion` | Broader completion (can be slower). |
 | `--header-insertion=iwyu` | Only if you want IWYU-style include insertion (not recommended for agents by default). |
+| `-j=N` (N≥1) | Cap worker threads under memory pressure. |
+
+## Verify flags against *your* clangd
+
+```bash
+./scripts/probe-lsp-args.sh --profile large
+./scripts/probe-lsp-args.sh --from-lsp-json .lsp.json
+./scripts/doctor.sh --start-dir /path/to/project
+```
 
 ## Root discovery (clangd-side)
 

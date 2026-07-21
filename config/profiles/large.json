@@ -7,12 +7,11 @@
     "--clang-tidy=0",
     "--header-insertion=never",
     "--completion-style=detailed",
-    "--function-arg-placeholders",
+    "--function-arg-placeholders=1",
     "--limit-results=100",
     "--limit-references=200",
     "--pch-storage=memory",
     "--ranking-model=decision_forest",
-    "-j=0",
     "--log=error",
     "--pretty",
     "--enable-config"
@@ -22,7 +21,9 @@
     "Diagnostics.UnusedIncludes": "None",
     "notes": [
       "clang-tidy is disabled on the CLI for performance; enable per-project via .clangd if needed.",
-      "Prefer project .clangd for CompileFlags and PathMatch exclusions."
+      "Prefer project .clangd for CompileFlags and PathMatch exclusions.",
+      "Do not pass -j=0 (fatal on clangd 18+). Omit -j to use clangd's default parallelism, or set -j=N explicitly.",
+      "Use --function-arg-placeholders=1 (value required on modern clangd)."
     ]
   }
 }

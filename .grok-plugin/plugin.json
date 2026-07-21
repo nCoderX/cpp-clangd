@@ -1,6 +1,6 @@
 {
   "name": "cpp-clangd",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "High-performance, privacy-first C++ language server powered by clangd. Optimized for large codebases and multi-repository workspaces. Works out of the box with Grok Build; portable core for other coding agents.",
   "author": {
     "name": "cpp-clangd contributors",

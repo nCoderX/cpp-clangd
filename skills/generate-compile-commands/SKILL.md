@@ -22,14 +22,30 @@ PLUGIN_ROOT="${GROK_PLUGIN_ROOT:-${CLAUDE_PLUGIN_ROOT:-}}"
 If a database exists, confirm whether it is **stale** (old mtime, zero entries,
 wrong build type). Only regenerate when needed.
 
+## nCoderX multi-repo batch (preferred on this machine)
+
+If **ncoderx-dev-infra** is available, use it so GCC 16.1 + vcpkg caches are applied:
+
+```bash
+export VCPKG_ROOT="${VCPKG_ROOT:-$HOME/dev/tools/vcpkg}"
+~/git/ncoderx-dev-infra/bin/generate-compile-commands-all.sh --list
+~/git/ncoderx-dev-infra/bin/generate-compile-commands-all.sh --symlink-only
+~/git/ncoderx-dev-infra/bin/generate-compile-commands-all.sh
+# or: --only helix-cpp-agent-framework,nexus
+```
+
+See `ncoderx-dev-infra/docs/ubuntu-dev.md` § Step 5b.
+
 ## CMake (recommended)
 
 ### Configure with export
 
 ```bash
 cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
-# or with presets:
-cmake --preset <preset-that-exports-commands>
+# or with presets (nCoderX bturn/helix/nexus):
+export VCPKG_ROOT="${VCPKG_ROOT:-$HOME/dev/tools/vcpkg}"
+export PATH="/opt/gcc-16.1/bin:$PATH"
+cmake --preset dev
 ```
 
 Many projects already set this in `CMakePresets.json` or `CMakeLists.txt`.

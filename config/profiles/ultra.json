@@ -7,12 +7,11 @@
     "--clang-tidy=0",
     "--header-insertion=never",
     "--completion-style=detailed",
-    "--function-arg-placeholders",
+    "--function-arg-placeholders=1",
     "--limit-results=50",
     "--limit-references=100",
     "--pch-storage=disk",
     "--ranking-model=decision_forest",
-    "-j=0",
     "--log=error",
     "--pretty",
     "--enable-config"
@@ -22,7 +21,8 @@
     "notes": [
       "Use disk PCH to reduce peak RSS under heavy template work.",
       "Exclude third_party/, external/, build/, vcpkg/, .cache/ via .clangd PathMatch.",
-      "Consider CompileFlags.Remove for noisy generated includes if needed."
+      "Consider CompileFlags.Remove for noisy generated includes if needed.",
+      "If RAM is still high, add an explicit low -j=N (e.g. -j=2) in project/user lsp.json — never -j=0."
     ]
   },
   "suggestedExcludes": [

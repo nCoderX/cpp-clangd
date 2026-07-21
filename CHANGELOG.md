@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.0.1 — 2026-07-21
+
+### Fixed
+
+- **clangd 18+ startup crash** from shipped LSP flags:
+  - `-j=0` is fatal (`A number of worker threads cannot be 0`). Large/ultra no
+    longer pass `-j`; clangd uses its default parallelism. Minimal keeps `-j=1`.
+  - `--function-arg-placeholders` now requires a value; profiles use
+    `--function-arg-placeholders=1`.
+- Updated `.lsp.json`, all profiles, docs, and skill snippets to match.
+
+### Added
+
+- `scripts/probe-lsp-args.sh` — verify a flag set with a real LSP `initialize`.
+- `scripts/doctor.sh` — one-shot health check + optional `~/.grok/lsp.json` repair.
+- `validate-environment.sh` now **probes LSP args** (project/user/plugin) and
+  fails loudly with a doctor repair hint when flags would prevent startup.
+
+### Docs
+
+- `config/recommended-flags.md` documents the clangd 18+ flag pitfalls.
+- README troubleshooting expanded with “No LSP servers started successfully”.
+
 ## 1.0.0 — 2026-07-21
 
 ### Added

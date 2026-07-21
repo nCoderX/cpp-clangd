@@ -61,10 +61,10 @@ Grok `.lsp.json` uses `"command": "clangd"`. For a non-PATH binary, create a
   "clangd": {
     "command": "/absolute/path/to/clangd",
     "args": ["--background-index", "--clang-tidy=0", "--header-insertion=never",
-             "--completion-style=detailed", "--function-arg-placeholders",
+             "--completion-style=detailed", "--function-arg-placeholders=1",
              "--limit-results=100", "--limit-references=200",
              "--pch-storage=memory", "--ranking-model=decision_forest",
-             "-j=0", "--log=error", "--pretty", "--enable-config"],
+             "--log=error", "--pretty", "--enable-config"],
     "extensionToLanguage": {
       ".c": "c", ".h": "c", ".cc": "cpp", ".cpp": "cpp", ".cxx": "cpp",
       ".hh": "cpp", ".hpp": "cpp", ".hxx": "cpp"
@@ -134,12 +134,16 @@ Confirm with the user (do not silently edit global config unless asked):
 
 ```bash
 "$SCRIPTS/validate-environment.sh" --start-dir "$PWD"
+"$SCRIPTS/probe-lsp-args.sh" --from-lsp-json "${PLUGIN_ROOT}/.lsp.json"
+# One-shot guided repair (optional):
+"$SCRIPTS/doctor.sh" --start-dir "$PWD" --fix-user-lsp
 ```
 
 Present a clear summary:
 
 - clangd path + version
 - compile database path + entry estimate
+- whether LSP args probe passes (must initialize)
 - whether ultra profile is suggested
 - remaining actions
 
@@ -149,4 +153,5 @@ Present a clear summary:
 - [ ] compile DB exists or user consciously uses `compile_flags.txt`
 - [ ] Plugin trusted + enabled (Grok)
 - [ ] `lsp_tools` enabled if active LSP tool is required
-- [ ] validate-environment is not FAIL
+- [ ] `probe-lsp-args` / validate-environment is not FAIL
+- [ ] Session restarted after LSP config changes
